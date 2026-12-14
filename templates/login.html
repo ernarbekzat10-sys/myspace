@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Вход · MySpace{% endblock %}
+{% block content %}
+<section class="auth panel">
+  <p class="eyebrow">СНОВА РАДЫ ТЕБЯ ВИДЕТЬ</p>
+  <h1>Войти в <span>MySpace</span></h1>
+  <form method="post">
+    <label>Имя пользователя<input name="username" minlength="3" maxlength="24" required></label>
+    <label>Пароль<input name="password" type="password" required></label>
+    <button type="submit">Войти</button>
+  </form>
+  <p class="auth-note">Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a></p>
+</section>
+{% endblock %}

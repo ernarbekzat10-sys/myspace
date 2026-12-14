@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Лента · MySpace{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">ТВОЁ ПРОСТРАНСТВО</p>
+  <h1>Делись тем,<br><span>что важно.</span></h1>
+  <p class="sub">Публикуй мысли, знакомься с идеями и оставайся на связи.</p>
+</section>
+
+{% if session.get('user_id') %}
+<section class="panel composer">
+  <h2>Новая публикация</h2>
+  <form action="{{ url_for('create_post') }}" method="post">
+    <textarea name="content" maxlength="1000" placeholder="О чём думаешь?" required></textarea>
+    <button type="submit">Опубликовать ↗</button>
+  </form>
+</section>
+{% else %}
+<section class="panel join">
+  <div><h2>Присоединяйся к MySpace</h2><p>Создай аккаунт, чтобы публиковать свои записи.</p></div>
+  <a class="button" href="{{ url_for('register') }}">Создать аккаунт</a>
+</section>
+{% endif %}
+
+<section class="feed">
+  <div class="section-heading"><h2>Свежие публикации</h2><span>{{ posts|length }} записей</span></div>
+  {% for post in posts %}
+    <article class="post panel">
+      <div class="post-top">
+        <div class="avatar">{{ post.username[0]|upper }}</div>
+        <div><strong>{{ post.username }}</strong><small>{{ post.created_at }}</small></div>
+      </div>
+      <p class="post-content">{{ post.content }}</p>
+      {% if session.get('user_id') == post.user_id %}
+        <form action="{{ url_for('delete_post', post_id=post.id) }}" method="post" class="delete-form">
+          <button class="delete" type="submit">Удалить</button>
+        </form>
+      {% endif %}
+    </article>
+  {% else %}
+    <div class="empty panel"><div class="empty-icon">✦</div><h3>Пока здесь тихо</h3><p>Стань первым, кто опубликует запись.</p></div>
+  {% endfor %}
+</section>
+{% endblock %}
